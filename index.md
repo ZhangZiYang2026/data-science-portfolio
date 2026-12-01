@@ -1,67 +1,45 @@
-## About Me
+# Ziyang Zhang - Data Science Portfolio
 
-I am ZHANG ZIYANG, a graduate student at the University of Macau taking
-CISC7204 Data Science and Data Visualization. I enjoy turning market questions
-into clear, reproducible analyses, and this portfolio collects the projects I
-built while practising the full data-science workflow: framing a research
-question, acquiring and cleaning data, running statistical models, and
-communicating results visually.
+## About Me
+I am Ziyang Zhang, a data science student at the University of Macau taking CISC7204 Data Science and Data Visualization. I develop skills in Python, data analysis and visualization, and I turn research questions into analyses that other people can rerun and check. My current focus is finance: market data cleaning, econometric modelling and communicating results through readable charts and interactive dashboards.
 
 ## Technical Skills
+- Python, pandas, NumPy, data cleaning and exploratory data analysis
+- statsmodels, arch, CAPM, GARCH, ADF and KPSS tests
+- Matplotlib, Plotly and interactive dashboards
+- Git, GitHub and reproducible project documentation
 
-- Python: pandas, NumPy, statsmodels, arch, matplotlib
-- Econometrics: CAPM regression, stationarity tests, cointegration, GARCH volatility models
-- Data cleaning: corporate-action (split/dividend) adjustment, missing-data handling
-- Visualization: Plotly interactive dashboards, matplotlib static figures
-- Version control and documentation with Git and GitHub
-
-## Featured Project: Industry ETF Rotation & Risk Dashboard
+## Featured Project: Industry ETF Rotation and Risk Dashboard
 
 ### Research Question
-
-How do A-share industry ETFs differ in market exposure, alpha, volatility and
-money-flow behaviour relative to the CSI 300 index, and does sector rotation
-show up across volatility regimes?
+How do A-share industry ETFs differ in market exposure (beta), idiosyncratic performance (alpha), volatility and money-flow behaviour relative to the CSI 300, and does sector rotation appear across volatility regimes?
 
 ### Approach
-
-I downloaded daily prices for 20 industry ETFs and 5 benchmark indices
-(2020-2026) from Tushare Pro, cleaned unadjusted prices by detecting 12
-split/dividend jumps, and built momentum, volatility, drawdown and rolling-beta
-indicators. I then estimated CAPM betas with HAC standard errors, ran
-stationarity and cointegration tests, fitted GARCH(1,1) volatility models, and
-published everything as a single-page interactive dashboard.
+I used 20 industry ETFs and five indices from Tushare Pro (2020-01-02 to 2026-11-06). The data were cleaned for split jumps, then studied with descriptive statistics, ADF and KPSS tests, CAPM regressions with Newey-West standard errors, Engle-Granger cointegration and GARCH(1,1). Results are assembled in an interactive dashboard.
 
 ### Visualization
+![Cumulative performance of industry ETFs versus the CSI 300](images/fig1_cumulative_performance.png)
 
-![Cumulative performance of industry ETFs vs CSI 300](images/fig1_cumulative_performance.png)
+Cumulative net value is normalised to 1 on each series' first observed price. The CSI 300 is the dashed black benchmark line.
 
 ![Risk-return map of 20 industry ETFs](images/fig2_risk_return_map.png)
 
-### Findings
+The risk-return map uses annualised return and volatility over the full 2020-2026 sample. Defensive sectors sit on the left; chips, communication and coal sit in the upper right.
 
-CAPM betas sort sectors as expected, from 0.50 (banks) to 1.31 (chips), but
-after HAC correction none of the 20 ETFs shows a statistically significant
-alpha — sector returns are largely explained by market exposure. Split
-adjustment materially changes conclusions: the banking ETF flips from a
-negative to a positive annualised return (+6.5%) once its 2025 split is
-corrected.
+### Findings
+- CAPM betas against the CSI 300 range from 0.50 (banks) and 0.54 (utilities) to 1.28 (technology and communication) and 1.31 (chips).
+- After HAC correction, 0 of 20 ETFs show a statistically significant alpha (all p > 0.05).
+- Split adjustment changes the banking ETF from -4.1% to +6.5% a year, with the lowest volatility of the sample (18.2%).
+- Over the full 2020-2026 sample, coal (+14.1% a year), communication (+13.2%) and chips (+12.6%) lead, while real estate (-11.3%) and new energy (-6.9%) lag.
 
 ### Limitation
-
-The analysis describes this sample of A-share industry ETFs only; the
-split-detection rule is heuristic and may miss small distributions, and no
-transaction costs are considered, so signals are descriptive rather than a
-tradable strategy backtest.
+Split detection uses a +/-25% heuristic, some ETFs listed after 2020, transaction costs are not modelled, and the conclusions describe only this sample of A-share industry ETFs.
 
 ### Project Repository
-
-[View the code and README](https://github.com/ZhangZiYang2026/data-science-project)
+[View the code and README](https://github.com/ZhangZiYang2026/data-science-project-practice)
 
 ### Live Dashboard
-
-[Try the interactive dashboard](dashboard/index.html)
+[Open the dashboard source](https://github.com/ZhangZiYang2026/data-science-project-practice/tree/main/dashboard)
 
 ### Status
-
-Completed
+Completed (v1.0)
